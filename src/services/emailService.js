@@ -13,13 +13,13 @@ const transporter = nodemailer.createTransport({
 let sendOtpEmail = async (toEmail, otp) => {
     try {
         await transporter.sendMail({
-            from: `"Hệ thống" <${process.env.SMTP_USER}>`,
+            from: `"He thong" <${process.env.SMTP_USER}>`,
             to: toEmail,
-            subject: 'Mã OTP đặt lại mật khẩu',
+            subject: 'Ma OTP dat lai mat khau',
             html: `
-                <h2>Mã OTP của bạn là:</h2>
+                <h2>Ma OTP cua ban la:</h2>
                 <h1 style="letter-spacing: 8px; color: #2563eb;">${otp}</h1>
-                <p>Mã có hiệu lực trong <b>5 phút</b>.</p>
+                <p>Ma co hieu luc trong <b>5 phut</b>.</p>
             `,
         });
     } catch (e) {
